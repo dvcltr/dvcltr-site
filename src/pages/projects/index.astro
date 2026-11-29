@@ -19,6 +19,30 @@ const latestProject = projectPosts[0];
   <section class="personal-projects page-section-tight">
     <article class="project-feature">
       <div>
+        <p class="status-meta">Secure homelab delivery</p>
+        <h3>Secure Media Sharing</h3>
+        <p>
+          Built a browser-based download service for sharing selected media without requiring recipients
+          to install a VPN or file-transfer client. SFTPGo runs in an isolated Proxmox container behind
+          Caddy, with read-only storage, account-scoped folders, and revocable HTTPS share links.
+        </p>
+        <div class="project-tags" aria-label="Secure Media Sharing topics">
+          <span>SFTPGo</span>
+          <span>Caddy</span>
+          <span>Proxmox LXC</span>
+          <span>HTTPS</span>
+          <span>Least privilege</span>
+          <span>Read-only storage</span>
+        </div>
+      </div>
+      <div class="project-actions">
+        <a class="btn primary" href="/projects/secure-media-sharing/">View project</a>
+        <a class="btn secondary" href="/projects/status/2026-11-29-secure-media-sharing/">Read the build notes</a>
+      </div>
+    </article>
+
+    <article class="project-feature">
+      <div>
         <p class="status-meta">Workstation security</p>
         <h3>Omarchy CIS Hardening</h3>
         <p>
