@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Secure Media Sharing | Dave Coulter" description="A browser-based media delivery service built with SFTPGo, Caddy, and an isolated Proxmox LXC.">
+  <header class="project-hero">
+    <p class="eyebrow">Secure homelab delivery</p>
+    <h1>Secure Media<br />Sharing<span class="signal">.</span></h1>
+    <p class="page-lede">A browser-based download service that makes selected media easy to share while keeping the library read-only, user access narrowly scoped, and administration off the public interface.</p>
+    <div class="project-hero-actions"><a class="btn primary" href="/projects/status/2026-11-29-secure-media-sharing/">Read the build notes →</a></div>
+    <div class="project-meta"><span class="badge">SFTPGo</span><span class="badge">Caddy</span><span class="badge">Proxmox LXC</span><span class="badge">2026</span></div>
+  </header>
+
+  <section class="page-section section-grid">
+    <p class="kicker">01 / Overview</p>
+    <div class="project-copy">
+      <p>I wanted a simple way to send large media files from the homelab without asking recipients to install Tailscale, configure an SFTP client, or create access to the rest of the network. The finished service gives each user an ordinary HTTPS login and supports revocable browser download links with optional passwords, expiration dates, and download limits.</p>
+      <p>The service runs separately from the media-management stack so its public surface stays small. It is designed for controlled file delivery rather than remote administration or general network access.</p>
+    </div>
+  </section>
+
+  <section class="page-section section-grid">
+    <p class="kicker">02 / Architecture</p>
+    <div class="project-copy">
+      <ul>
+        <li>SFTPGo runs in a dedicated, unprivileged Debian LXC on Proxmox.</li>
+        <li>The media library is bind-mounted into the container read-only.</li>
+        <li>Caddy terminates HTTPS, manages the certificate, and proxies only the required WebClient, user API, and public-share routes.</li>
+        <li>The administrative interface remains available only on the local network.</li>
+        <li>Direct SFTP access is disabled; recipients use a normal web browser.</li>
+        <li>Public HTTPS traverses both router layers while every other service remains unforwarded.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section section-grid">
+    <p class="kicker">03 / Access control</p>
+    <div class="project-copy">
+      <p>Accounts receive only list and download permissions. SFTPGo virtual folders expose the approved Movies and TV Shows directories as a clean two-folder root while hiding unrelated storage. The underlying read-only mount provides a second control beneath the application permissions, preventing uploads, deletion, renaming, or modification even if the web configuration is changed incorrectly.</p>
+      <p>New users receive a temporary password and must choose their own password before file access is permitted. Share links can be revoked independently and constrained without creating broader access to the server.</p>
+    </div>
+  </section>
+
+  <section class="page-section section-grid">
+    <p class="kicker">04 / Verification</p>
+    <div class="project-copy">
+      <p>Verification covered the complete delivery path rather than stopping at a healthy process. A temporary share was created through the user API, downloaded over public HTTPS, extracted, and compared with the source by size and SHA-256 hash. The public administrator route returned a deliberate 404, and the temporary share was removed after the test.</p>
+      <p>The container was then rebooted to confirm that SFTPGo and Caddy returned automatically, the media mount remained read-only, the internal service stayed bound to loopback, and the public certificate continued to serve correctly.</p>
+    </div>
+  </section>
+</BaseLayout>
