@@ -11,6 +11,8 @@ I built a browser-based media delivery service for people who should not need a 
 
 No private addresses, account names, credentials, or authentication material are included in these notes.
 
+[Download the sanitized SFTPGo implementation runbook](/downloads/SFTPGO_SECURE_MEDIA_SHARING_RUNBOOK.md) for the deployment procedure, verification checklist, and a companion prompt that another Hermes Agent can adapt to its own server.
+
 ## Design goals
 
 - Let recipients download through an ordinary web browser.
